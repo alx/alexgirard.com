@@ -27,4 +27,4 @@ I'm independent now. When you bring me a problem, you get my judgment directly, 
 
 Available for consulting in 2027.
 
-Second sentence for testing.
+Booking Q1 2027.
