@@ -26,3 +26,5 @@ I'm independent now. When you bring me a problem, you get my judgment directly, 
 **In short:** two decades of shipping systems that couldn't fail, applied to the specific problem of making AI behave the same way.
 
 Available for consulting from Q1 2027.
+
+Consulting enquiries are welcome.

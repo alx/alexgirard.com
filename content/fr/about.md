@@ -26,3 +26,5 @@ Je suis indépendant. Quand vous m'apportez un problème, vous obtenez mon jugem
 **En bref :** deux décennies à livrer des systèmes qui ne pouvaient pas tomber en panne, appliquées au problème précis de faire en sorte que l'IA se comporte de la même façon.
 
 Disponible pour des missions de conseil à partir du T1 2027.
+
+Les demandes de conseil sont les bienvenues.
