@@ -758,6 +758,10 @@ input, textarea, button { font-family: 'Archivo', system-ui, sans-serif; }
   padding: 28px 26px;
   display: flex;
   flex-direction: column;
+  transition: background-color 0.2s ease;
+}
+.project-card:hover {
+  background: var(--band);
 }
 .project-card__header {
   display: flex;
@@ -772,16 +776,6 @@ input, textarea, button { font-family: 'Archivo', system-ui, sans-serif; }
   color: var(--ink);
   margin: 0;
   letter-spacing: -0.01em;
-}
-.project-card__badge {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  color: var(--accent);
-  background: var(--accent-tint);
-  border: 1px solid var(--accent-tint-bd);
-  padding: 3px 8px;
-  border-radius: 999px;
-  white-space: nowrap;
 }
 .project-card__desc {
   font-size: 14.5px;
