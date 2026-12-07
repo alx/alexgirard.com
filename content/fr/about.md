@@ -24,3 +24,5 @@ J'ai été l'ingénieur, le lead, et la personne qui doit expliquer pourquoi tou
 Je suis indépendant. Quand vous m'apportez un problème, vous obtenez mon jugement directement, sans account manager, sans théâtre d'appel de découverte, sans ping-pong de découverte en découverte. Si je ne suis pas la bonne personne, je vous le dis et je vous oriente vers quelqu'un qui l'est.
 
 **En bref :** deux décennies à livrer des systèmes qui ne pouvaient pas tomber en panne, appliquées au problème précis de faire en sorte que l'IA se comporte de la même façon.
+
+Disponible pour des missions de conseil en 2027.

@@ -24,3 +24,5 @@ I've been the engineer, the lead, and the person who has to explain why the thin
 I'm independent now. When you bring me a problem, you get my judgment directly, with no account manager, no discovery-call theatre, no discovery-to-discovery ping-pong. If I'm not the right person, I'll tell you and point you to someone who is.
 
 **In short:** two decades of shipping systems that couldn't fail, applied to the specific problem of making AI behave the same way.
+
+Available for consulting in 2027.
