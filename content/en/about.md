@@ -27,5 +27,5 @@ I'm independent now. When you bring me a problem, you get my judgment directly, 
 
 Available for consulting in 2027.
 
-Booking from Q1 2027 or remote.
+Booking from Q1 2027, on site or remote.
 
