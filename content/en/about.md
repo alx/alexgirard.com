@@ -1,6 +1,5 @@
 ---
 title: "About"
-kicker: "Who I am"
 description: "Senior Software Engineer, twenty years building systems that couldn't fail — and now, making AI survive contact with production."
 type: "trust"
 build:

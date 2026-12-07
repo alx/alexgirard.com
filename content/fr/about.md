@@ -1,6 +1,5 @@
 ---
 title: "À propos"
-kicker: "Qui je suis"
 description: "Ingénieur logiciel senior, vingt ans à construire des systèmes qui ne pouvaient pas tomber en panne — et, depuis, à faire survivre l'IA au contact avec la production."
 type: "trust"
 build:

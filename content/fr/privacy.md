@@ -1,6 +1,5 @@
 ---
 title: "Confidentialité"
-kicker: "Confiance"
 description: "Un compte rendu court et clair de ce que ce site collecte, pourquoi, et comment me joindre à ce sujet. Pas de cirque juridique."
 type: "trust"
 build:

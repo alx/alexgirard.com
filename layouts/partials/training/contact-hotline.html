@@ -2,7 +2,6 @@
 <section id="contact" class="hotline">
   <div class="hotline__inner">
     <div class="hotline__copy">
-      <p class="hotline__kicker">{{ $c.kicker }}</p>
       <h2 class="hotline__title">{{ $c.title }}</h2>
       <p class="hotline__para">{{ $c.para }}</p>
       <p class="hotline__sub">{{ $c.sub }}</p>
@@ -35,7 +34,7 @@
           <span data-fs-error="message"></span>
         </div>
         <button type="submit" class="form-submit" data-fs-submit-btn>
-          <span class="pulse-dot"></span>{{ $c.submit }}
+          {{ $c.submit }}
         </button>
         <p class="form-hint">{{ $c.hint }}</p>
       </form>

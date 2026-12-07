@@ -21,7 +21,6 @@ params:
       - strong: "Automate safely"
         text: "cron, monitoring, alerts: it runs at night, without you."
   agentisation:
-    kicker: "The concrete piece"
     title: "AI agents in your pipeline"
     lead: "A <strong>pi.dev agent</strong> (the open-source agent tooling I use daily) deployed in your environment, wired to your data, running on its own at night."
     pointsTitle: "What I set up at your place"
@@ -62,7 +61,6 @@ params:
         desc: "Map your workflows, score what can be automated now, quantify the gain, produce a roadmap leadership can execute without me."
     link: "See the full module details →"
   contact:
-    kicker: "Point of contact"
     title: "Let's talk about your training."
     para: "Describe your team and your goal in two lines. You get a free 30-minute scoping call within 48 business hours."
     sub: "One human on the other end, no qualification bot. If I'm not the right person, I'll tell you and point you somewhere."

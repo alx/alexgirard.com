@@ -14,7 +14,7 @@
             <a href="/resume.html" class="site-nav__link">{{ i18n "nav.resume" }}</a>
             <a href="/llms.txt"    class="site-nav__link">{{ i18n "nav.llms" }}</a>
             <a href="{{ $home }}#hotline"    class="site-nav__hotline">
-                <span class="pulse-dot pulse-dot--sm"></span>{{ i18n "nav.hotline" }}
+                {{ i18n "nav.hotline" }}
             </a>
             {{ range first 1 site.Home.Translations }}
             <a href="{{ .Permalink }}" class="site-nav__link site-nav__lang" title="{{ .Language.LanguageName }}">{{ .Language.Lang | upper }}</a>
@@ -38,7 +38,7 @@
         <a href="/resume.html" class="site-nav__mobile-link">{{ i18n "nav.resume" }}</a>
         <a href="/llms.txt"    class="site-nav__mobile-link">{{ i18n "nav.llms" }}</a>
         <a href="{{ $home }}#hotline"    class="site-nav__mobile-hotline">
-            <span class="pulse-dot pulse-dot--sm"></span>{{ i18n "nav.hotline" }}
+            {{ i18n "nav.hotline" }}
         </a>
         {{ range first 1 site.Home.Translations }}
         <a href="{{ .Permalink }}" class="site-nav__mobile-link site-nav__lang" title="{{ .Language.LanguageName }}">{{ .Language.LanguageName }}</a>

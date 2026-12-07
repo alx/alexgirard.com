@@ -1,6 +1,5 @@
 ---
 title: "Contact"
-kicker: "Get in touch"
 description: "The fastest ways to reach me — ring the hotline for something quick, or email for the slower lane. A real human reads everything."
 type: "trust"
 build:

@@ -12,7 +12,7 @@
       <p class="hero__sub">{{ $hero.sub }}</p>
       <div class="hero__actions">
         <a href="#contact" class="btn-primary">
-          <span class="pulse-dot"></span>{{ $hero.ctaPrimary }}
+          {{ $hero.ctaPrimary }}
         </a>
         <a href="{{ $catalogue.RelPermalink }}" class="btn-secondary">{{ $hero.ctaSecondary }}</a>
       </div>
@@ -34,7 +34,6 @@
 {{ if $ag }}
 <section id="agentisation" class="agent">
   <div class="container">
-    <p class="agent__kicker">{{ $ag.kicker }}</p>
     <h2 class="agent__title">{{ $ag.title }}</h2>
     <p class="agent__lead">{{ $ag.lead | safeHTML }}</p>
 
@@ -68,7 +67,7 @@
       <p>{{ $ag.accessText }}</p>
     </div>
 
-    <a href="#contact" class="btn-primary"><span class="pulse-dot"></span>{{ $ag.cta }}</a>
+    <a href="#contact" class="btn-primary">{{ $ag.cta }}</a>
   </div>
 </section>
 {{ end }}

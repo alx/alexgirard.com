@@ -1,6 +1,5 @@
 ---
 title: "Privacy"
-kicker: "Trust"
 description: "A short, plain-English account of what data this site collects, why, and how to reach me about it. No legalese theatre."
 type: "trust"
 build:

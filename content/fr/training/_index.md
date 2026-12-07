@@ -21,7 +21,6 @@ params:
       - strong: "Automatiser en sécurité"
         text: "cron, supervision, alertes : ça tourne la nuit, sans vous."
   agentisation:
-    kicker: "La brique concrète"
     title: "Des agents IA dans votre pipeline"
     lead: "Un <strong>agent pi.dev</strong> (l'outillage agent open source que j'utilise au quotidien) installé dans votre environnement, branché sur vos données, qui tourne seul la nuit."
     pointsTitle: "Ce que je mets en place chez vous"
@@ -62,7 +61,6 @@ params:
         desc: "Cartographier les flux, scorer ce qui est automatisable maintenant, chiffrer le gain, produire une feuille de route que la direction exécute sans moi."
     link: "Voir le contenu détaillé des modules →"
   contact:
-    kicker: "Le point de contact"
     title: "Parlons de votre formation."
     para: "Décrivez votre équipe et votre objectif en deux lignes. Vous recevez un appel de cadrage de 30 minutes, gratuit, sous 48 h ouvrées."
     sub: "Un seul humain de l'autre côté, pas de robot de qualification. Si je ne suis pas la bonne personne, je vous le dis et je vous oriente."

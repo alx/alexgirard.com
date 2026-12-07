@@ -1,6 +1,5 @@
 ---
 title: "Contact"
-kicker: "Me contacter"
 description: "Les moyens les plus rapides de me joindre — appelez la hotline pour une question courte, ou écrivez un email pour plus de profondeur. Un humain lit tout."
 type: "trust"
 build:
