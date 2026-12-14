@@ -722,6 +722,7 @@ input, textarea, button { font-family: 'Archivo', system-ui, sans-serif; }
   background: var(--band);
 }
 .project-card__header {
+  flex-wrap: wrap;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -862,7 +863,7 @@ input, textarea, button { font-family: 'Archivo', system-ui, sans-serif; }
   color: var(--faint);
   margin: 0;
 }
-.site-footer__links { display: flex; gap: 20px; }
+.site-footer__links { display: flex; flex-wrap: wrap; gap: 12px 20px; }
 .site-footer__link {
   text-decoration: none;
   color: var(--faint);
@@ -876,6 +877,9 @@ input, textarea, button { font-family: 'Archivo', system-ui, sans-serif; }
   .site-nav__links   { display: none; }
   .site-nav__mobile-btn { display: block; }
 
+  .profile.hero { padding-top: 52px; }
+  .profile.hero .hero__actions a { justify-content:center; }
+  .page__title, .projects__title, .project-card__name { overflow-wrap:anywhere; }
   .hero__title { font-size: 44px; }
   .hero__lead  { font-size: 17px; }
   .hero__actions { flex-direction: column; align-items: center; }
