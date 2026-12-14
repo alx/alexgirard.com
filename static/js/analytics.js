@@ -51,14 +51,19 @@
     });
   });
 
-  // ── Resume download ────────────────────────────────────────────
-  document.querySelectorAll('a[href*="resume"]').forEach(function (el) {
-    el.addEventListener('click', function () {
-      track('file_download', {
-        file_name: 'Alex_Girard_resume.pdf',
-        link_text: el.textContent.trim().slice(0, 80)
-      });
-    });
+  // Measure intent only. A click does not establish a completed download or email.
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[href]');
+    if (!link) return;
+    var action;
+    if (link.protocol === 'mailto:') action = 'email_click';
+    else if (link.hostname === 'www.linkedin.com') action = 'linkedin_click';
+    else if (link.origin !== location.origin) return;
+    else if (/^\/Alex_Girard_resume(-fr)?\.pdf$/.test(link.pathname)) action = 'cv_pdf_click';
+    else if (/^\/resume(-fr)?\.html$/.test(link.pathname)) action = 'cv_html_click';
+    else if (/^\/(fr\/)?hire\/$/.test(link.pathname)) action = 'hire_click';
+    else if (/^\/(fr\/)?work\/[^/]+\/$/.test(link.pathname)) action = 'case_click';
+    if (action) track('recruitment_click', { action: action });
   });
 
   // ── Outbound + social clicks ───────────────────────────────────
