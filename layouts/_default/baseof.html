@@ -97,17 +97,7 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
 
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RZD56V5JTK"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-RZD56V5JTK', {
-        page_title: document.title,
-        page_location: window.location.href
-      });
-    </script>
+    <script defer src="{{ "js/measurement.js" | relURL }}"></script>
 </head>
 <body>
     <!-- Skip-to-content link for keyboard users -->
