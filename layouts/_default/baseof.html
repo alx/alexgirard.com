@@ -3,7 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ if and .Title (ne .Kind "home") }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+    {{ $title := .Title | default .Site.Title }}
+    {{ if .IsHome }}{{ $title = printf "%s | %s" site.Title site.Params.profileTitle }}{{ end }}
+    <title>{{ $title }}{{ if not .IsHome }} | {{ site.Title }}{{ end }}</title>
 
     <!-- SEO Meta Tags -->
     <meta name="description" content="{{ .Params.description | default .Site.Params.description }}">
@@ -21,18 +23,18 @@
     <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="{{ .Title | default .Site.Title }}">
+    <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ .Params.description | default .Site.Params.description }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ .Permalink }}">
     <meta property="og:site_name" content="{{ .Site.Title }}">
     <meta property="og:image" content="{{ (.Params.image | default .Site.Params.image) | absURL }}">
-    <meta property="og:image:width" content="512">
-    <meta property="og:image:height" content="512">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ .Title | default .Site.Title }}">
+    <meta name="twitter:title" content="{{ $title }}">
     <meta name="twitter:description" content="{{ .Params.description | default .Site.Params.description }}">
     <meta name="twitter:image" content="{{ (.Params.image | default .Site.Params.image) | absURL }}">
     <meta property="og:locale" content="{{ .Site.Params.ogLocale }}">
@@ -42,6 +44,8 @@
     {
       "@context": "https://schema.org",
       "@type": "Person",
+      "@id": "{{ site.BaseURL }}#person",
+      "knowsLanguage": ["fr", "en", "es"],
       "name": "{{ .Site.Params.author.name }}",
       "url": "{{ .Site.BaseURL }}",
       "email": "{{ .Site.Params.author.email }}",
@@ -55,6 +59,18 @@
       "knowsAbout": ["Artificial Intelligence", "Machine Learning", "Computer Vision", "Software Engineering", "Open Source"]
     }
     </script>
+
+    {{ if .IsHome }}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": "{{ .Permalink }}",
+      "inLanguage": "{{ .Language.Lang }}",
+      "mainEntity": {"@id": "{{ site.BaseURL }}#person"}
+    }
+    </script>
+    {{ end }}
 
     <!-- Google Fonts: Archivo + Space Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
