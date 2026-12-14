@@ -1,0 +1,17 @@
+{{- /* Refresh during Pages builds only. Never send visitor requests to GitHub. */ -}}
+{{- if eq (getenv "HUGO_ENVIRONMENT") "production" -}}
+  {{- $url := printf "https://api.github.com/repos/%s" . -}}
+  {{- $response := try (resources.GetRemote $url (dict "key" (printf "%s-%s" (md5 $url) (now.Format "2006-01-02")))) -}}
+  {{- with $response.Err -}}
+    {{- warnf "Skipping repository statistics for %s" $url -}}
+  {{- else -}}
+    {{- with $response.Value -}}
+      {{- $parsed := try (transform.Unmarshal (dict "format" "json") .Content) -}}
+      {{- if not $parsed.Err -}}
+        {{- with $parsed.Value.stargazers_count -}}
+          <span class="project-card__tags" aria-label="{{ . }} {{ if eq site.Language.Lang "fr" }}étoiles GitHub{{ else }}GitHub stars{{ end }}">★ {{ . }}</span>
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
