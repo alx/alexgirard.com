@@ -1,0 +1,20 @@
+{{ $fr := eq .Language.Lang "fr" }}
+<section class="projects" id="projects">
+  <div class="container">
+    <h2 class="projects__title">{{ .Title }}</h2>
+    <div class="projects-grid">
+      {{ range first 3 .RegularPages.ByWeight }}
+      <article class="project-card">
+        <h3 class="project-card__name"><a class="project-card__link" href="{{ .RelPermalink }}">{{ .Title }} →</a></h3>
+        <p class="project-card__desc">{{ .Description }}</p>
+        {{ partial "flow.html" . }}
+      </article>
+      {{ end }}
+    </div>
+    <a class="projects__all-link" href="{{ .RelPermalink }}">{{ if $fr }}Toutes les réalisations{{ else }}All case studies{{ end }} →</a>
+    <h2 class="projects__title" style="margin-top:3rem">{{ if $fr }}En cours{{ else }}Currently building{{ end }}</h2>
+    {{ range where .RegularPages.ByWeight "Params.current" true }}
+    <p class="about__para"><a class="project-card__link" href="{{ .RelPermalink }}">{{ .Title }}</a> · {{ .Description }}</p>
+    {{ end }}
+  </div>
+</section>

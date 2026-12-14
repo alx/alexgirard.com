@@ -1,0 +1,6 @@
+<section class="about"><div class="container--narrow">
+  <h2 class="about__title"><a class="project-card__link" href="{{ .RelPermalink }}">{{ .Title }} →</a></h2>
+  {{ range first 3 .RegularPages.ByDate.Reverse }}
+  <p class="about__para"><a class="project-card__link" href="{{ .RelPermalink }}">{{ .Title }}</a><br>{{ .Description }}</p>
+  {{ end }}
+</div></section>
