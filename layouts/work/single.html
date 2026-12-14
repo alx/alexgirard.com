@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="page">
+  <div class="container--narrow">
+    <a class="project-card__link" href="{{ .Parent.RelPermalink }}">← {{ .Parent.Title }}</a>
+    <h1 class="page__title">{{ .Title }}</h1>
+    <p class="page__lead">{{ .Description }}</p>
+    <div class="page__body">
+      {{ partial "flow.html" . }}
+      {{ .Content }}
+      <a href="{{ site.Home.RelPermalink }}#contact">{{ if eq .Language.Lang "fr" }}Me contacter{{ else }}Contact me{{ end }} →</a>
+    </div>
+  </div>
+</section>
+{{ end }}

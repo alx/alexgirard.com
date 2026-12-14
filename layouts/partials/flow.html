@@ -1,0 +1,7 @@
+<ol style="display:grid;gap:6px;list-style:none;padding:0;margin:1rem 0" role="list">
+  {{ range $i, $step := .Params.flow }}
+  <li style="background:var(--band);border-left:3px solid var(--accent);padding:8px 14px;color:var(--ink);font-size:1rem;margin:0">
+    <span aria-hidden="true">{{ if $i }}↓{{ else }}●{{ end }}</span> {{ $step }}
+  </li>
+  {{ end }}
+</ol>
