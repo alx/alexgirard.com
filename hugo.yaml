@@ -11,7 +11,9 @@ languages:
     weight: 10
     title: Alexandre Girard Davila
     params:
-      description: "I fix agentic AI that works in the demo and breaks in production. Twenty years shipping ML for Airbus, Cartier, SNCF, and Tate."
+      description: "Senior software engineer with 20+ years of experience building industrial computer vision systems, edge software and self-hosted AI infrastructure."
+      profileTitle: "Senior Software Engineer · Applied AI"
+      image: "/profile-en.png"
       keywords: ["agentic AI", "AI production reliability", "AI debugging", "LLM agents", "computer vision", "ML engineering", "AI consultant"]
       ogLocale: "en_US"
       courseSchemaName: "AI production reliability consulting and training"
@@ -22,7 +24,9 @@ languages:
     weight: 20
     title: Alexandre Girard Davila
     params:
-      description: "Je répare l'IA agentique qui fonctionne en démo et casse en production. Vingt ans d'expérience en ML pour Airbus, Cartier, SNCF et Tate."
+      description: "Ingénieur logiciel senior avec plus de 20 ans d’expérience en développement, vision industrielle, informatique embarquée et IA auto-hébergée."
+      profileTitle: "Ingénieur logiciel senior · IA appliquée"
+      image: "/profile-fr.png"
       keywords: ["IA agentique", "fiabilité IA en production", "débogage IA", "agents LLM", "vision par ordinateur", "ingénierie ML", "consultant IA"]
       ogLocale: "fr_FR"
       courseSchemaName: "Formation et conseil en fiabilité de l'IA en production"
