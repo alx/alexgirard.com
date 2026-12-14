@@ -1,0 +1,11 @@
+{{ $lang := .Language.Lang }}
+{{ with where hugo.Data.profile.recommendations "lang" $lang }}
+<section class="about"><div class="container--narrow">
+  <h2 class="about__title">{{ (index hugo.Data.profile $lang).refs }}</h2>
+  {{ range . }}
+  <figure><blockquote class="about__para">{{ .quote }}</blockquote>
+    <figcaption><a href="{{ .url }}">{{ .name }}</a> · {{ .role }}</figcaption>
+  </figure>
+  {{ end }}
+</div></section>
+{{ end }}

@@ -1,0 +1,6 @@
+{{- $fr := and (eq .lang "fr") (fileExists "static/resume-fr.html") -}}
+{{- if .pdf -}}
+  {{- cond $fr "/Alex_Girard_resume-fr.pdf" "/Alex_Girard_resume.pdf" -}}
+{{- else -}}
+  {{- cond $fr "/resume-fr.html" "/resume.html" -}}
+{{- end -}}

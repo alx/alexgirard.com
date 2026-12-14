@@ -11,12 +11,11 @@
             <a href="{{ $home }}#about"      class="site-nav__link">{{ i18n "nav.about" }}</a>
             <a href="{{ $home }}#experience" class="site-nav__link">{{ i18n "nav.experience" }}</a>
             <a href="{{ $home }}#projects"   class="site-nav__link">{{ i18n "nav.projects" }}</a>
-            <a href="/resume.html" class="site-nav__link">{{ i18n "nav.resume" }}</a>
-            <a href="/llms.txt"    class="site-nav__link">{{ i18n "nav.llms" }}</a>
-            <a href="{{ $home }}#hotline"    class="site-nav__hotline">
-                {{ i18n "nav.hotline" }}
+            <a href="{{ partial "cv-url.html" (dict "lang" .Language.Lang) }}" class="site-nav__link">{{ i18n "nav.resume" }}</a>
+            <a href="{{ $home }}hire/"    class="site-nav__hotline">
+                {{ (index hugo.Data.profile .Language.Lang).contact }}
             </a>
-            {{ range first 1 site.Home.Translations }}
+            {{ range first 1 .Translations }}
             <a href="{{ .Permalink }}" class="site-nav__link site-nav__lang" title="{{ .Language.LanguageName }}">{{ .Language.Lang | upper }}</a>
             {{ end }}
         </nav>
@@ -35,12 +34,11 @@
         <a href="{{ $home }}#about"      class="site-nav__mobile-link">{{ i18n "nav.about" }}</a>
         <a href="{{ $home }}#experience" class="site-nav__mobile-link">{{ i18n "nav.experience" }}</a>
         <a href="{{ $home }}#projects"   class="site-nav__mobile-link">{{ i18n "nav.projects" }}</a>
-        <a href="/resume.html" class="site-nav__mobile-link">{{ i18n "nav.resume" }}</a>
-        <a href="/llms.txt"    class="site-nav__mobile-link">{{ i18n "nav.llms" }}</a>
-        <a href="{{ $home }}#hotline"    class="site-nav__mobile-hotline">
-            {{ i18n "nav.hotline" }}
+        <a href="{{ partial "cv-url.html" (dict "lang" .Language.Lang) }}" class="site-nav__mobile-link">{{ i18n "nav.resume" }}</a>
+        <a href="{{ $home }}hire/"    class="site-nav__mobile-hotline">
+            {{ (index hugo.Data.profile .Language.Lang).contact }}
         </a>
-        {{ range first 1 site.Home.Translations }}
+        {{ range first 1 .Translations }}
         <a href="{{ .Permalink }}" class="site-nav__mobile-link site-nav__lang" title="{{ .Language.LanguageName }}">{{ .Language.LanguageName }}</a>
         {{ end }}
     </div>
