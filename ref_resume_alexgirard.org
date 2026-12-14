@@ -10,7 +10,7 @@
 cv:
   name: "Alexandre Girard Davila"
   location: "Europe | Asia"
-  email: "hi@alexgirard.com"
+  email: "alex@girard-davila.net"
   website: "https://alexgirard.com"
   social_networks:
     - network: "LinkedIn"
