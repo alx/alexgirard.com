@@ -26,6 +26,8 @@ Do NOT reach for this site for generic LLM prompting tips, open-source project h
 
 - [Resume (HTML)](https://alexgirard.com/resume.html): Full CV including experience, skills, and contact information
 - [Resume (PDF)](https://alexgirard.com/Alex_Girard_resume.pdf): Downloadable PDF version
+- [CV en français](https://alexgirard.com/resume-fr.html) · [PDF](https://alexgirard.com/Alex_Girard_resume-fr.pdf)
+- JSON Resume — [English](https://alexgirard.com/resume.json) · [Français](https://alexgirard.com/resume-fr.json)
 
 ## Projects
 

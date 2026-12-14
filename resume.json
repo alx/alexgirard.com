@@ -1,0 +1,154 @@
+{
+  "basics": {
+    "name": "Alexandre Girard Davila",
+    "label": "Senior Software Engineer",
+    "email": "alex@girard-davila.net",
+    "url": "https://alexgirard.com/",
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "alx",
+        "url": "https://github.com/alx"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "alxgirard",
+        "url": "https://www.linkedin.com/in/alxgirard/"
+      }
+    ],
+    "summary": "20+ years building software across Europe and Asia. I specialise in applied AI, industrial computer vision and self-hosted infrastructure."
+  },
+  "work": [
+    {
+      "name": "Independent consultant",
+      "position": "Senior Software Engineer",
+      "startDate": "2024-07",
+      "summary": "Designed and deployed Colette for self-hosted document retrieval and language model serving. Containerised the services and refined the user interface."
+    },
+    {
+      "name": "Jolibrain",
+      "position": "Senior Software Engineer",
+      "startDate": "2018-05",
+      "summary": "Led full-stack development for computer vision platforms and designed the React interface for DeepDetect. Delivered edge monitoring for 50+ Vinci sites with 99.9% uptime. Built railway video metadata extraction for SNCF and integrated JoliGen for Cartier.",
+      "endDate": "2024-06"
+    },
+    {
+      "name": "Freelance",
+      "position": "Web Developer",
+      "startDate": "2011-01",
+      "summary": "Worked with Fabrica and Microsoft on Recognition, winner of Tate’s 2016 IK Prize. Built Raspberry Pi fleet management for Europa Group and published raspi-kiosk-server.",
+      "endDate": "2018-04"
+    },
+    {
+      "name": "Legodata",
+      "position": "Senior Ruby Developer",
+      "startDate": "2009-01",
+      "summary": "Built a cultural events publishing platform for Letsmotiv magazine.",
+      "endDate": "2011-01"
+    },
+    {
+      "name": "Independent consultant",
+      "position": "Full-Stack Developer",
+      "startDate": "2007-01",
+      "summary": "Deployed a blogging platform for 5,000+ BBVA employees in 30 countries. Developed feevy.com.",
+      "endDate": "2009-01"
+    },
+    {
+      "name": "Atchik Realtime",
+      "position": "Java Developer",
+      "startDate": "2007-01",
+      "summary": "Developed real-time mobile chat applications using WAP.",
+      "endDate": "2009-01"
+    },
+    {
+      "name": "CESR / IRAP",
+      "position": "Java Developer",
+      "startDate": "2005-01",
+      "summary": "Developed CASSIS spectral analysis software and contributed to ESA’s Herschel Space Observatory mission.",
+      "endDate": "2007-01"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Full-stack",
+      "keywords": [
+        "Python",
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Node.js",
+        "Ruby",
+        "Rails",
+        "Django",
+        "Java"
+      ]
+    },
+    {
+      "name": "Applied AI",
+      "keywords": [
+        "DeepDetect",
+        "OpenCV",
+        "RAG",
+        "LLM",
+        "Jetson"
+      ]
+    },
+    {
+      "name": "Infrastructure",
+      "keywords": [
+        "Docker",
+        "CI/CD",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "IUT de Vannes",
+      "studyType": "DUT",
+      "area": "Computer Science",
+      "startDate": "2000-09",
+      "endDate": "2002-06"
+    },
+    {
+      "institution": "Sheffield Hallam University",
+      "studyType": "Erasmus",
+      "area": "Computer Engineering",
+      "startDate": "2002-09",
+      "endDate": "2003-03"
+    }
+  ],
+  "languages": [
+    {
+      "language": "French",
+      "fluency": "Native"
+    },
+    {
+      "language": "English",
+      "fluency": "Professional"
+    },
+    {
+      "language": "Spanish",
+      "fluency": "Professional"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Toulouse Airbus Tracker",
+      "url": "https://alx.github.io/toulouse-airbus-tracker/",
+      "description": "Independent analysis of public ADS-B data"
+    },
+    {
+      "name": "Tetalab",
+      "url": "https://tetalab.org/",
+      "description": "Co-founder of the Toulouse hackerspace"
+    },
+    {
+      "name": "Photomaton AI",
+      "url": "https://www.minutepapillons.org/",
+      "description": "AI photo booth with Minutepapillons"
+    }
+  ]
+}
