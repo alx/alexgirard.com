@@ -1124,3 +1124,21 @@ input, textarea, button { font-family: 'Archivo', system-ui, sans-serif; }
   .form-input::placeholder,
   .form-textarea::placeholder { color: var(--faint); opacity: 0.8; }
 }
+
+/* Professional profile */
+.profile {padding: 110px 24px 60px}
+.profile .hero__grid {text-align:left;align-items:center;grid-template-columns: 1.25fr 1fr}
+.profile .hero__title {font-size:clamp(2.4rem,5vw,4.4rem);text-wrap:balance}
+.profile .hero__lead,.profile .hero__sub {margin-left:0}
+.profile .hero__actions {justify-content:start;flex-wrap:wrap;flex-direction:row}
+.profile-links {margin-top:22px}
+.profile-links a,.profile-panel dd {color:var(--ink);font-weight:700}
+.profile-panel {background:var(--band);padding:clamp(20px,3vw,40px);border-top:4px solid var(--accent);line-height:1.55}
+.profile-panel p:first-child {font-weight:700}
+.profile-panel dl {display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:26px 0 0}
+.profile-panel dl div {display:flex;flex-direction:column-reverse;justify-content:end;border-top:1px solid var(--grid-border);padding-top:12px}
+.profile-panel dd {font-size:clamp(1.6rem,3vw,2.4rem);margin:0}
+.profile-panel dt {font-size:.94rem;color:var(--body)}
+.reading {margin:48px auto;max-width:760px;padding:0 24px;border:0}
+@media(max-width:850px){.profile .hero__grid{grid-template-columns:1fr;gap:32px}}
+@media(max-width:440px){.profile-panel dl{gap:14px}.profile .hero__actions a{width:100%;text-align:center}}

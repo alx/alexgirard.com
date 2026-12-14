@@ -1,0 +1,29 @@
+# Optional local portrait URL. Only use a photo approved for publication.
+portrait: ""
+# Add only approved quotes with lang, quote, name, role and url.
+recommendations: []
+metrics:
+  - {value: "20+", en: years in software engineering, fr: années en génie logiciel}
+  - {value: "50+", en: Vinci construction sites monitored, fr: chantiers Vinci suivis}
+  - {value: "99.9%", en: uptime for Vinci monitoring, fr: de disponibilité du suivi Vinci}
+  - {value: "2016", en: Tate IK Prize · Recognition, fr: Prix IK de la Tate · Recognition}
+en:
+  role: Senior Software Engineer
+  focus: Applied AI, computer vision & infrastructure
+  pitch: I build software that takes AI from demo to production, from cameras on factory floors to self-hosted language models.
+  availability: Available for consulting from Q1 2027
+  languages: French · English · Spanish
+  contact: Contact me
+  cv: Download CV
+  work: Explore my work
+  refs: Recommendations
+fr:
+  role: Ingénieur logiciel senior
+  focus: IA appliquée, vision par ordinateur et infrastructure
+  pitch: Je fais passer l’IA de la démo à la production, des caméras en usine aux modèles de langage auto-hébergés.
+  availability: Disponible en conseil à partir du premier trimestre 2027
+  languages: Français · Anglais · Espagnol
+  contact: Me contacter
+  cv: Télécharger le CV
+  work: Mes réalisations
+  refs: Recommandations

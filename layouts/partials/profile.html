@@ -1,0 +1,27 @@
+{{ $lang := .Language.Lang }}
+{{ $p := index hugo.Data.profile $lang }}
+<section class="hero profile">
+  <div class="hero__grid">
+    <div class="hero__content">
+      {{ with hugo.Data.profile.portrait }}<img src="{{ . }}" alt="" width="96" height="96">{{ end }}
+      <h1 class="hero__title">{{ site.Params.author.name }}</h1>
+      <p class="hero__lead"><strong>{{ $p.role }}</strong><br>{{ $p.focus }}</p>
+      <p class="hero__sub">{{ $p.pitch }}</p>
+      <div class="hero__actions">
+        <a href="{{ site.Home.RelPermalink }}hire/" class="btn-primary">{{ $p.contact }}</a>
+        <a href="{{ partial "cv-url.html" (dict "lang" $lang "pdf" true) }}" download class="btn-secondary">{{ $p.cv }} (PDF)</a>
+        <a href="#projects" class="btn-secondary">{{ $p.work }}</a>
+      </div>
+      <p class="profile-links"><a href="https://github.com/alx">GitHub</a> · <a href="https://www.linkedin.com/in/alxgirard/">LinkedIn</a></p>
+    </div>
+    <div class="profile-panel">
+      <p>{{ $p.availability }}</p>
+      <p>{{ $p.languages }}</p>
+      <dl>
+        {{ range hugo.Data.profile.metrics }}
+        <div><dt>{{ index . $lang }}</dt><dd>{{ if eq $lang "fr" }}{{ replace .value "." "," }}{{ else }}{{ .value }}{{ end }}</dd></div>
+        {{ end }}
+      </dl>
+    </div>
+  </div>
+</section>

@@ -5,7 +5,7 @@
     <div class="site-footer__links">
       <a href="https://github.com/alx" target="_blank" rel="noopener noreferrer" class="site-footer__link">GitHub</a>
       <a href="https://www.linkedin.com/in/alxgirard/" target="_blank" rel="noopener noreferrer" class="site-footer__link">LinkedIn</a>
-      <a href="/resume.html" class="site-footer__link">{{ i18n "nav.resume" }}</a>
+      <a href="{{ partial "cv-url.html" (dict "lang" .Language.Lang) }}" class="site-footer__link">{{ i18n "nav.resume" }}</a>
       <a href="{{ $home }}about/" class="site-footer__link">{{ i18n "nav.about" }}</a>
       <a href="{{ $home }}contact/" class="site-footer__link">{{ i18n "nav.contactName" }}</a>
       <a href="{{ $home }}privacy/" class="site-footer__link">{{ i18n "nav.privacy" }}</a>

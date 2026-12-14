@@ -1,54 +1,7 @@
+{{ partial "profile.html" . }}
 
-<!-- HERO - variante confort -->
-<section class="hero">
-  <div class="hero__grid">
-    <div class="hero__content">
-      <h1 class="hero__title">Alexandre<br>Girard Davila</h1>
-      <p class="hero__lead">De la démo fiable<br>à la production.</p>
-      <p class="hero__sub">Vingt ans à construire des systèmes qui ne pouvaient pas tomber en panne<br>Airbus, Cartier, SNCF, Tate</p>
-      <div class="hero__actions">
-        <a href="#hotline" class="btn-primary">
-          Appeler la hotline
-        </a>
-        <a href="https://github.com/alx" target="_blank" rel="noopener noreferrer" class="social__link btn-secondary"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-        <a href="https://www.linkedin.com/in/alxgirard/" target="_blank" rel="noopener noreferrer" class="social__link btn-secondary"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
-      </div>
-    </div>
+{{ with site.GetPage "/work" }}{{ .Render "featured" }}{{ end }}
 
-    <aside class="hero__latest">
-      <h2 class="hero__latest-title">
-        <a href="https://mastodon.tetaneutral.net/@alx.rss" target="_blank" rel="noopener noreferrer" class="latest__rss-badge">RSS</a>
-        Liens choisis
-      </h2>
-      <ul class="latest__list" id="latest-list">
-        <li class="latest__loading">Chargement…</li>
-      </ul>
-      <a href="https://mastodon.tetaneutral.net/@alx" target="_blank" rel="noopener noreferrer" class="latest__more"><i class="fa-brands fa-mastodon" aria-hidden="true"></i> Plus de liens →</a>
-    </aside>
-  </div>
-</section>
-
-<!-- À PROPOS -->
-<section id="about" class="about">
-  <div class="container--narrow">
-    <h2 class="about__title">À propos</h2>
-    <p class="about__para">Ingénieur logiciel senior avec plus de deux décennies d'expérience en développement full-stack, spécialisé en solutions open source et en intégration IA/ML. J'ai conçu et déployé des plateformes d'envergure pour la vision par ordinateur, l'edge computing et le traitement de données en temps réel au service de clients du Fortune 500.</p>
-    <p class="about__para">Développeur primé (IK Prize 2016 – Tate · Microsoft · Fabrica · Jolibrain) alliant vision artistique et excellence technique dans des installations pilotées par IA. Contributeur open source actif, auteur d'outils largement adoptés pour la visualisation de réseaux, la vision par ordinateur et l'intégration matérielle.</p>
-    <p class="about__meta-label">Expertise</p>
-    <p class="about__meta-text">Développement Full-Stack · Intégration IA/ML · Vision par Ordinateur · Open Source · Architecture Système · Edge Computing · Traitement de Données en Temps Réel</p>
-    <p class="about__meta-label">Technologies</p>
-    <p class="about__meta-text">React · TypeScript · JavaScript · Python · Ruby · Java · Node.js · Django · Rails · Docker · MongoDB · PostgreSQL · Redis · DeepDetect · OpenCV</p>
-    <div class="resume-links">
-      <a href="/Alex_Girard_resume.pdf" class="about__resume" target="_blank" rel="noopener noreferrer">Télécharger le CV (PDF) →</a>
-      <a href="/resume.html" class="about__resume about__resume--html" target="_blank" rel="noopener noreferrer">Voir le CV en HTML →</a>
-    </div>
-  </div>
-</section>
-
-<!-- FORMULAIRE HOTLINE -->
-{{ partial "hotline.html" . }}
-
-<!-- EXPÉRIENCE -->
 <section id="experience" class="experience">
   <div class="container--narrow">
     <h2 class="experience__title">Expérience</h2>
@@ -100,18 +53,35 @@
 
     </div>
     <div class="resume-links">
-      <a href="/Alex_Girard_resume.pdf" class="experience__resume" target="_blank" rel="noopener noreferrer">Télécharger le CV (PDF) →</a>
-      <a href="/resume.html" class="experience__resume experience__resume--html" target="_blank" rel="noopener noreferrer">Voir le CV en HTML →</a>
+      <a href="{{ partial "cv-url.html" (dict "lang" .Language.Lang "pdf" true) }}" class="experience__resume" target="_blank" rel="noopener noreferrer">Télécharger le CV (PDF) →</a>
+      <a href="{{ partial "cv-url.html" (dict "lang" .Language.Lang) }}" class="experience__resume experience__resume--html" target="_blank" rel="noopener noreferrer">Voir le CV en HTML →</a>
     </div>
   </div>
 </section>
 
-<!-- PROJETS -->
-<section id="projects" class="projects">
+<section id="about" class="about">
+  <div class="container--narrow">
+    <h2 class="about__title">À propos</h2>
+    <p class="about__para">Chez Jolibrain, j’ai piloté le développement full-stack de plateformes de vision et conçu l’interface React de DeepDetect. Auparavant, j’ai contribué aux logiciels scientifiques de la mission Herschel de l’ESA. J’ai aussi cofondé Tetalab, un hackerspace à Toulouse.</p>
+    <p class="about__meta-label">Expertise</p>
+    <p class="about__meta-text">Développement Full-Stack · Intégration IA/ML · Vision par Ordinateur · Open Source · Architecture Système · Edge Computing · Traitement de Données en Temps Réel</p>
+    <p class="about__meta-label">Technologies</p>
+    <p class="about__meta-text">React · TypeScript · JavaScript · Python · Ruby · Java · Node.js · Django · Rails · Docker · MongoDB · PostgreSQL · Redis · DeepDetect · OpenCV</p>
+    <div class="resume-links">
+      <a href="{{ partial "cv-url.html" (dict "lang" .Language.Lang "pdf" true) }}" class="about__resume" target="_blank" rel="noopener noreferrer">Télécharger le CV (PDF) →</a>
+      <a href="{{ partial "cv-url.html" (dict "lang" .Language.Lang) }}" class="about__resume about__resume--html" target="_blank" rel="noopener noreferrer">Voir le CV en HTML →</a>
+    </div>
+  </div>
+</section>
+
+{{ partial "recommendations.html" . }}
+
+<section id="{{ if site.GetPage "/work" }}open-source{{ else }}projects{{ end }}" class="projects">
   <div class="container">
-    <h2 class="projects__title">Projets</h2>
+    <h2 class="projects__title">{{ if site.GetPage "/work" }}Open source{{ else }}Projets{{ end }}</h2>
     <div class="projects-grid">
 
+      {{ if not (site.GetPage "/work") }}
       <div class="project-card">
         <div class="project-card__header">
           <h3 class="project-card__name">Colette</h3>
@@ -139,6 +109,7 @@
         <a href="https://joligen.com" target="_blank" rel="noopener noreferrer" class="project-card__link">Visiter JoliGen →</a>
       </div>
 
+      {{ end }}
       <div class="project-card">
         <div class="project-card__header">
           <h3 class="project-card__name">Parasol</h3>
@@ -171,11 +142,23 @@
   </div>
 </section>
 
-<!-- CONTACT -->
+{{ with site.GetPage "/writing" }}{{ .Render "featured" }}{{ end }}
+
+<aside class="hero__latest reading">
+      <h2 class="hero__latest-title">
+        <a href="https://mastodon.tetaneutral.net/@alx.rss" target="_blank" rel="noopener noreferrer" class="latest__rss-badge">RSS</a>
+        Liens choisis
+      </h2>
+      <ul class="latest__list" id="latest-list">
+        <li class="latest__loading">Chargement…</li>
+      </ul>
+      <a href="https://mastodon.tetaneutral.net/@alx" target="_blank" rel="noopener noreferrer" class="latest__more"><i class="fa-brands fa-mastodon" aria-hidden="true"></i> Plus de liens →</a>
+    </aside>
+
 <section id="contact" class="contact">
   <div class="container--narrow" style="max-width:600px;">
     <h2 class="contact__title">Me contacter</h2>
-    <p class="contact__sub">Vous préférez l'email ? Écrivez-moi – ou appelez la hotline ci-dessus pour quelque chose de plus rapide.</p>
+    <p class="contact__sub">{{ (index hugo.Data.profile .Language.Lang).availability }}</p>
     <a href="mailto:alex@girard-davila.net" class="contact__email">alex@girard-davila.net</a>
     <div class="contact__social">
       <a href="https://github.com/alx" target="_blank" rel="noopener noreferrer" class="contact__social-link">GitHub</a>
@@ -184,3 +167,4 @@
   </div>
 </section>
 
+{{ partial "hotline.html" . }}
