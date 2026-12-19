@@ -11,4 +11,4 @@ I built a pipeline that turns adsb.lol archives into a static site about activit
 
 ### Outcome
 
-A possible test flight remains a candidate. Beluga traffic provides context about logistics. Neither gives an official production count. [Dashboard](https://alx.github.io/toulouse-airbus-tracker/) · [Code](https://github.com/alx/toulouse-airbus-tracker)
+A possible test flight remains a candidate. Beluga traffic provides context about logistics. Neither gives an official production count. [Dashboard](https://www.girard-davila.net/airbus-tracker/toulouse/briefing/) · [Code](https://github.com/alx/airbus-tracker)
