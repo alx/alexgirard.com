@@ -11,4 +11,4 @@ J’ai créé une chaîne de traitement qui transforme les archives adsb.lol en 
 
 ### Résultat
 
-Un vol d’essai présumé reste une hypothèse. Les mouvements de Beluga renseignent sur la logistique. Ces indices ne donnent aucun chiffre officiel de production. [Tableau de bord](https://alx.github.io/toulouse-airbus-tracker/) · [Code](https://github.com/alx/toulouse-airbus-tracker)
+Un vol d’essai présumé reste une hypothèse. Les mouvements de Beluga renseignent sur la logistique. Ces indices ne donnent aucun chiffre officiel de production. [Tableau de bord](https://www.girard-davila.net/airbus-tracker/toulouse/briefing/) · [Code](https://github.com/alx/airbus-tracker)
