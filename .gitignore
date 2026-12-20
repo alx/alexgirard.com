@@ -8,3 +8,7 @@ docs/
 .dolt/
 *.db
 .beads-credential-key
+
+# Generated from the public Mastodon timeline during deployment
+/data/radar.json
+/static/radar/

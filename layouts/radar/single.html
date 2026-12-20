@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{ $fr := eq .Language.Lang "fr" }}
+<section class="page">
+  <div class="container--narrow">
+    <h1 class="page__title">{{ .Title }}</h1>
+    <p class="page__lead">{{ .Description }}</p>
+    <div class="page__body">
+      {{ with hugo.Data.radar }}
+        <p>{{ if $fr }}Sélection publique des {{ .window_days }} derniers jours sur{{ else }}Public bookmarks from the last {{ .window_days }} days on{{ end }}
+        <a href="https://mastodon.tetaneutral.net/@alx">Mastodon</a> · {{ .as_of }} UTC.
+        {{ if $fr }}Classement automatique par mots-clés. Sources à vérifier.{{ else }}Tagged by keyword. Source claims are unverified.{{ end }}</p>
+        {{ range .sectors }}
+          <h2>{{ if $fr }}{{ .fr }}{{ else }}{{ .en }}{{ end }}</h2>
+          <p><a href="/radar/{{ .id }}.xml">RSS</a> · <a href="/radar/{{ .id }}.json">JSON</a> · {{ len .items }} {{ if $fr }}liens{{ else }}links{{ end }}</p>
+          <ul>
+          {{ range first 3 .items }}
+            {{ template "bookmark" . }}
+          {{ else }}
+            <li>{{ if $fr }}Aucun signal sur cette période.{{ else }}No matches in this period.{{ end }}</li>
+          {{ end }}
+          </ul>
+          {{ with after 3 .items }}
+            <details>
+              <summary>{{ if $fr }}Voir les {{ len . }} autres liens{{ else }}Show {{ len . }} more{{ end }}</summary>
+              <ul>{{ range . }}{{ template "bookmark" . }}{{ end }}</ul>
+            </details>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+      {{ .Content }}
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ define "bookmark" }}
+  <li><a href="{{ .url }}" rel="nofollow noreferrer">{{ .title }}</a>
+    <small> · <a href="{{ .source }}">{{ slicestr .published 0 10 }}</a>
+    · {{ delimit .tags " · " }}</small></li>
+{{ end }}

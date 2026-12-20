@@ -147,6 +147,18 @@ else
 fi
 
 echo
+echo "== 8. Mastodon previews link to localized Radar pages =="
+for prefix in / /fr/; do
+  preview=$(tr '\n' ' ' < "$DEST${prefix}index.html" | grep -oE '<aside class="hero__latest reading">.*</aside>')
+  if [[ "$preview" == *"@alx.rss"* && "$preview" == *"latest-list"* ]] &&
+     grep -Eq 'href="?'"$prefix"'radar/[" >]'  <<< "$preview" &&
+     [[ -s "$DEST${prefix}radar/index.html" ]]; then
+    ok "$prefix Mastodon preview links to ${prefix}radar/"
+  else
+    fail "$prefix Mastodon preview or Radar destination missing"
+  fi
+done
+
 echo "=================================================="
 echo "RESULT: $PASS passed, $FAIL failed"
 [ "$FAIL" -eq 0 ] && echo "ALL CHECKS PASSED"

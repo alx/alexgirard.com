@@ -383,11 +383,16 @@ input, textarea, button { font-family: 'Archivo', system-ui, sans-serif; }
 .latest__error {
   color: var(--accent);
 }
+.latest__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 20px;
+}
 .latest__more {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 20px;
   font-size: 15px;
   font-weight: 600;
   color: var(--accent);
@@ -896,8 +901,8 @@ input, textarea, button { font-family: 'Archivo', system-ui, sans-serif; }
     max-width: 480px;
     margin: 0 auto;
   }
-  .hero__latest .latest__more {
-    display: inline-block;
+  .latest__actions {
+    justify-content: center;
   }
 
   .projects-grid { grid-template-columns: 1fr; }
