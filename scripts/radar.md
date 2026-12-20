@@ -9,7 +9,7 @@ Run with Python 3.11+ from the repository root.
     hugo --minify
 
 Inspect /radar/ and /fr/radar/. Public feeds live at /radar/{infra,ai,hardware,policy}.{json,xml}.
-The seven-day window uses publication time. Only public, non-sensitive original
+The public 14-day window uses publication time. Only public, non-sensitive original
 🔖 bookmarks by @alx qualify. We use the last external link, keep the newest
 exact URL match and tag using English and French title keywords. Unmatched
 posts are omitted. No linked articles are fetched. Check claims against primary
@@ -25,7 +25,7 @@ array like this, one entry per private HTTPS receiver you control.
     [{
       "url": "https://example.org/replace-with-private-receiver",
       "sectors": ["ai", "hardware"],
-      "terms": ["GPU", "local inference"],
+      "tags": ["gpu", "local-ai", "distributed-inference"],
       "notes": {
         "ai": "Compare offline latency on the target model before budgeting for hosted inference.",
         "hardware": "Ask for sustained power draw at the proposed batch size."
@@ -34,8 +34,15 @@ array like this, one entry per private HTTPS receiver you control.
 
 Only scheduled runs send data. Without the secret there is no delivery.
 Each receiver gets a rolling seven-day JSON snapshot with as_of (UTC),
-window_days and items. Match any selected sector and any case-insensitive
-title substring. Omit terms to take all sector matches. Deduplicate on source
+window_days and items. Match any selected sector. Optional filters narrow those matches.
+If tags are provided, at least one must match exactly. If terms are provided,
+at least one must match a case-insensitive title substring. Both filters apply
+when both are configured. Omit both to take all sector matches.
+Topic IDs are the keys inside each sector in scripts/radar.py. JSON items
+carry sectors and tags separately. RSS topic categories carry a domain attribute.
+For example, selecting ai with the gpu tag finds AI bookmarks mentioning GPUs.
+The public pages show three links per sector with the rest expandable.
+Deduplicate on source
 when ingesting. Empty arrays are valid. A failed receiver fails the delivery
 step after deploy. Reruns can repeat requests, so honor Idempotency-Key.
 

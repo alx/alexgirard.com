@@ -27,6 +27,34 @@ class RadarTest(unittest.TestCase):
                        dict(content='🔖 AI <a href="javascript:alert(1)">bad</a>')):
             self.assertIsNone(radar.extract(POST | change))
 
+    def test_sector_topics(self):
+        def classify(title):
+            return radar.extract(POST | dict(content=POST["content"].replace("AI &amp; GPU", title)))
+
+        item = classify("We served DeepSeek across 11 GPUs in 7 countries")
+        self.assertEqual(set(item["sectors"]), {"infra", "hardware", "ai"})
+        self.assertEqual(set(item["tags"]), {"distributed-inference", "deepseek", "gpu", "decentralization"})
+        self.assertEqual(classify("EduConnect piraté")["tags"], ["data-breaches"])
+        self.assertEqual(classify("LiDAR Camera Module")["tags"], ["telemetry"])
+        self.assertEqual(classify("International Cyber Digest on X: Robots")["sectors"], ["hardware"])
+        self.assertIsNone(classify("A pirate game in a cyberpunk city"))
+
+    def test_windows_and_tag_filters(self):
+        def older(day):
+            return POST | dict(id="456", created_at=f"2026-{day}T07:00:00Z",
+                               content=POST["content"].replace("/a", "/b", 1))
+        data = radar.snapshot([POST, older("11-30")], NOW)
+        self.assertEqual(data["window_days"], 14)
+        self.assertEqual(len(data["sectors"][1]["items"]), 2)
+        self.assertFalse(radar.snapshot([older("11-29")], NOW)["sectors"][1]["items"])
+        payload = radar.digest(data, WATCH | dict(tags=["gpu"]))
+        self.assertEqual(payload["window_days"], 7)
+        self.assertEqual(len(payload["items"]), 1)
+        self.assertNotIn("/456", payload["memo_draft"])
+        self.assertFalse(radar.digest(data, WATCH | dict(tags=["deepseek"]))["items"])
+        with self.assertRaises(ValueError):
+            radar.digest(data, WATCH | dict(tags=["typo"]))
+
     def test_pagination(self):
         from io import BytesIO
         pages = [BytesIO(json.dumps([p]).encode()) for p in
@@ -46,6 +74,8 @@ class RadarTest(unittest.TestCase):
                 self.assertEqual(len(items), len(xml))
                 if key in WATCH["sectors"]:
                     self.assertEqual(len(items), 1)
+                    self.assertIn("gpu", items[0]["tags"])
+                    self.assertIn("gpu", [x.text for x in xml[0].findall("category[@domain]")])
                     self.assertEqual(xml[0].findtext("title"), "AI & GPU")
             with patch.dict(os.environ, RADAR_WATCHLISTS=json.dumps([WATCH])):
                 radar.deliver()
