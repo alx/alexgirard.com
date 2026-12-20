@@ -1,6 +1,8 @@
 name: Deploy Hugo site to Pages
 
 on:
+  schedule:
+    - cron: "23 6 * * *"
   # Runs on pushes targeting the default branch
   push:
     branches:
@@ -39,6 +41,8 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
+      - name: Test radar
+        run: python3 -m unittest discover -s tests -p test_radar.py
       - name: Run site tests (build + verify)
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
@@ -68,6 +72,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Install Node.js dependencies
         run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
+      - name: Refresh public research feeds
+        run: python3 scripts/radar.py build
       - name: Build with Hugo
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
@@ -87,3 +93,9 @@ jobs:
         with:
           branch: gh-pages
           folder: public
+
+      - name: Deliver scheduled digests after publication
+        if: github.event_name == 'schedule'
+        env:
+          RADAR_WATCHLISTS: ${{ secrets.RADAR_WATCHLISTS }}
+        run: python3 scripts/radar.py deliver
