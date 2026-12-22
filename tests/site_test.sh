@@ -146,6 +146,20 @@ else
   fail "footer missing /contact/ or /privacy/ link"
 fi
 
+
+echo
+echo "== 8. Toulouse tracker links: case studies and resume exports =="
+TRACKER_BRIEF="https://www.girard-davila.net/airbus-tracker/toulouse/briefing/"
+TRACKER_REPO="https://github.com/alx/airbus-tracker"
+TRACKER_OLD="https://alx.github.io/toulouse-airbus-tracker/"
+for rel in work/tracker/index.html fr/work/tracker/index.html resume.html resume-fr.html resume.json resume-fr.json; do
+  check "$rel uses the canonical Toulouse briefing" grep -Fq "$TRACKER_BRIEF" "$P/$rel"
+  if grep -Fq "$TRACKER_OLD" "$P/$rel"; then fail "$rel still links to the old Pages address"; fi
+done
+for rel in work/tracker/index.html fr/work/tracker/index.html; do
+  check "$rel uses the canonical tracker repository" grep -Fq "$TRACKER_REPO" "$P/$rel"
+done
+
 echo
 echo "== 8. Mastodon previews link to localized Radar pages =="
 for prefix in / /fr/; do
