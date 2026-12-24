@@ -7,8 +7,8 @@ flow: ["Photos de presse", "Comparaison visuelle", "Œuvres de la Tate"]
 ---
 ### Mon rôle
 
-Avec Fabrica et Microsoft, j’ai participé à une installation qui comparait des photos d’actualité aux œuvres de la Tate.
+J’ai travaillé sur l’interface publique de Recognition avec l’équipe de Fabrica et de Jolibrain. Le projet rapprochait des photos de Reuters d’œuvres de la collection de la Tate. Dans la vue de comparaison, j’ai ajouté une commande pour afficher les éléments repérés par l’analyse d’image et mis en évidence les mots-clés communs à la photo et à l’œuvre. Les visiteurs pouvaient ainsi voir autre chose que deux images côte à côte.
 
 ### Résultat
 
-Les visiteurs pouvaient juger les rapprochements proposés par la machine. Le projet a remporté le prix IK en 2016. [Code source](https://github.com/jolibrain/recognition)
+Recognition a été présenté en ligne et à la Tate Britain de septembre à novembre 2016. Le projet a remporté le prix IK cette année-là. L’interface permettait d’examiner les ressemblances suggérées par le logiciel et de se faire sa propre idée du rapprochement. [Code source](https://github.com/jolibrain/recognition) · [Crédits du projet](https://huotvallentin.com/work/2017/tate)
